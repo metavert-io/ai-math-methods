@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these checklists, prompts or scripts, please cite them as below."
+type: software
+title: "AI Math Methods: checklists, prompt templates and scripts for AI-assisted mathematics with machine-checked proofs"
+version: 1.0.0
+date-released: 2026-12-09
+# TODO(release-day): once Zenodo has minted the DOI, add it here as "doi: 10.5281/zenodo.NNNNNNNN".
+license: MIT
+repository-code: "https://github.com/metavert-io/ai-math-methods"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+    affiliation: "Metavert LLC"
+abstract: >-
+  A practical kit for doing mathematics with AI models while claiming a result only when a kernel or a
+  verified checker accepts it. It contains checklists (the claim gate, an "is it really still open?"
+  prior-work check, statement fidelity, and hygiene for anything sent to an outside model); prompt
+  templates for blind multi-model review (statement fidelity, technicality checks that tell a genuine
+  answer from a win on an edge case, referee reports and final checks, prior-work searches); scripts
+  that build scrubbed review packets, run reviewers with verdicts tied to the SHA-256 of what they saw,
+  compare verdicts, audit the axioms of Lean proofs against a statement guard, and make OpenTimestamps
+  priority commitments; notes on Lean and Mathlib pitfalls for proof agents, each checked by a Lean
+  file pinned to Lean v4.33.1 and Mathlib v4.33.1; and a usage guide, a reference and worked examples.
+keywords:
+  - formal verification
+  - Lean 4
+  - Mathlib
+  - AI for mathematics
+  - autoformalization
+  - automated theorem proving
+  - peer review
+  - large language models
+  - research methods
+  - reproducibility
+  - OpenTimestamps

@@ -1,0 +1,19 @@
+# AI Math Methods: the Lean part of the kit.
+#
+# Pinned to Lean v4.33.1 and Mathlib v4.33.1 (commit 0df444a360eaa60ab8c11dca51a86af692955474);
+# lake-manifest.json locks every dependency. `lake build` compiles lean/Pitfalls.lean, whose examples
+# check the claims in docs/lean-mathlib-pitfalls.md. The example proofs in examples/ are standalone
+# files, compiled by scripts/check_axioms.py with `lake env lean`.
+
+name = "ai_math_methods"
+keywords = ["math", "lean4", "mathlib", "formal verification", "ai"]
+defaultTargets = ["Pitfalls"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Pitfalls"
+srcDir = "lean"

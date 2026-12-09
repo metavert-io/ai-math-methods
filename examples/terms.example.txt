@@ -1,0 +1,6 @@
+# Example private-term list for scripts/scrub_check.py and scripts/make_packet.py.
+# Keep your real list outside every repository and packet: the list itself says what you protect.
+# One case-insensitive term per line. Typical entries: project and folder names, your username,
+# machine names, people who have not agreed to be named, ids of problems you have not announced.
+bluebird
+lab-notebook

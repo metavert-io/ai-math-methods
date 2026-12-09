@@ -1,0 +1,11 @@
+AI Math Methods
+https://github.com/metavert-io/ai-math-methods
+
+Copyright (c) 2026 Metavert LLC.
+
+Everything in this repository is licensed under the MIT License (LICENSE): the scripts, Lean files, tests
+and CI configuration, and the documentation, checklists, prompt templates and examples alike.
+
+No third-party code or text is included, so no file is under another licence. The Lean files depend on
+Lean 4 and Mathlib (Apache License 2.0), which Lake downloads as dependencies; they are not redistributed
+here.

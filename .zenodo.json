@@ -1,0 +1,33 @@
+{
+  "title": "AI Math Methods: checklists, prompt templates and scripts for AI-assisted mathematics with machine-checked proofs",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "Radoff, Jon",
+      "affiliation": "Metavert LLC"
+    }
+  ],
+  "description": "<p>A practical kit for doing mathematics with AI models while claiming a result only when a kernel or a verified checker accepts it.</p><p><b>Checklists:</b> the claim gate (what must hold before anything is called proved, and the wording for each level of evidence); an “is it really still open?” prior-work check covering formal proofs, unmerged pull requests, repository searches sorted by update, Zenodo searches by the literature’s own names, arXiv and the problem lists themselves; statement fidelity; and hygiene for anything sent to an outside model.</p><p><b>Prompt templates</b> for blind multi-model review: statement fidelity, a technicality check that tells a genuine answer from a win on an edge case (GENUINE, WEAK-BUT-HONEST, DEGENERATE, MISPRINT), referee reports, final checks after revision, and prior-work searches.</p><p><b>Scripts</b> (Python standard library and Bash): build scrubbed review packets; run a reviewer with its verdict tied to the SHA-256 of the files it saw; compare the verdicts of several reviewers; audit the axioms of Lean proofs against a statement guard; and make OpenTimestamps priority commitments (manifest of hashes, stamp, upgrade, verify, prove).</p><p><b>Lean and Mathlib pitfalls</b> for proof agents (junk values, binder precedence, defaults, norms, kernel computation, renamed names), each checked by a Lean file pinned to Lean v4.33.1 and Mathlib v4.33.1.</p><p>A usage guide, a reference to every script, record format and Lean declaration, and worked examples that run without a model or a network.</p><p>Released under the MIT License (Metavert LLC), for the code and the text alike. Developed with an AI agent pipeline (Claude Code, with Codex and Gemini as reviewers) under the direction of Jon Radoff.</p>",
+  "license": "MIT",
+  "keywords": [
+    "formal verification",
+    "Lean 4",
+    "Mathlib",
+    "AI for mathematics",
+    "autoformalization",
+    "automated theorem proving",
+    "peer review",
+    "large language models",
+    "research methods",
+    "reproducibility",
+    "OpenTimestamps"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/metavert-io/following-the-light",
+      "relation": "references",
+      "resource_type": "software"
+    }
+  ]
+}

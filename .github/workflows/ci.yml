@@ -1,0 +1,71 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scripts:
+    # Pinned: actions/setup-python publishes no Python 3.9 build for newer Ubuntu images.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Test the scripts (no network, no model, no Lean)
+        run: python -W error::ResourceWarning -m unittest discover -s tests -v
+      - name: Check the shell scripts
+        run: |
+          set -euo pipefail
+          bash -n scripts/timestamp.sh
+          bash -n scripts/check-public.sh
+          shellcheck scripts/timestamp.sh
+
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib build cache
+        run: |
+          set -euo pipefail
+          # Downloads fail now and then: retry before giving up.
+          for i in 1 2 3; do lake exe cache get && exit 0; echo "attempt $i failed"; sleep $((i * 30)); done
+          exit 1
+
+      - name: "Build lean/Pitfalls.lean (every example and every #guard_msgs)"
+        run: lake build
+
+      - name: Audit the example proofs
+        run: |
+          set -euo pipefail
+          G='∀ S : Finset ℕ, (∀ x ∈ S, 0 < x) → S.card ≤ ∑ x ∈ S, x'
+          python3 scripts/check_axioms.py examples/toy/proof.lean --theorem Toy.main --guard "$G"
+          python3 scripts/check_axioms.py examples/toy/disproof-v1.lean --theorem Toy.V1.disproof \
+            --guard '¬ ∀ S : Finset ℕ, S.card ≤ ∑ x ∈ S, x'
+          python3 scripts/check_axioms.py lean/Pitfalls.lean --theorem Pitfalls.kernelChecked --theorem Pitfalls.prime97
+          # The unfinished proof must be rejected.
+          if python3 scripts/check_axioms.py examples/toy/proof-with-sorry.lean --theorem Toy.main --guard "$G"; then
+            echo "check_axioms.py accepted a proof that uses sorry"; exit 1
+          fi
+          echo "ok: the proof with sorry was rejected"
