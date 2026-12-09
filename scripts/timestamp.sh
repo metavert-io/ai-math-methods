@@ -20,7 +20,7 @@ need_ots() { command -v "$OTS" >/dev/null 2>&1 || die "no OpenTimestamps client:
 sha() { if command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d' ' -f1; else sha256sum "$1" | cut -d' ' -f1; fi; }
 
 cmd=${1:-}; dir=${2:-}
-[ -n "$cmd" ] && [ -n "$dir" ] || die "usage: timestamp.sh stamp|upgrade|info|verify|prove DIR [...] (see the header)"
+if [ -z "$cmd" ] || [ -z "$dir" ]; then die "usage: timestamp.sh stamp|upgrade|info|verify|prove DIR [...] (see the header)"; fi
 need_dir "$dir"
 m="$dir/MANIFEST.sha256"
 
