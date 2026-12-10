@@ -4,7 +4,7 @@ type: software
 title: "AI Math Methods: checklists, prompt templates and scripts for AI-assisted mathematics with machine-checked proofs"
 version: 1.0.0
 date-released: 2026-12-09
-# TODO(release-day): once Zenodo has minted the DOI, add it here as "doi: 10.5281/zenodo.NNNNNNNN".
+doi: 10.5281/zenodo.25028343
 license: MIT
 repository-code: "https://github.com/metavert-io/ai-math-methods"
 authors:
