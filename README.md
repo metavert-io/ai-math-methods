@@ -1,7 +1,6 @@
 # AI Math Methods
 
-<!-- TODO(release-day): once Zenodo has minted the DOI, add its badge here:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNNN) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25028343.svg)](https://doi.org/10.5281/zenodo.25028343)
 [![ci](https://github.com/metavert-io/ai-math-methods/actions/workflows/ci.yml/badge.svg)](https://github.com/metavert-io/ai-math-methods/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -289,17 +288,17 @@ and their objections changed several statements.
 
 Use GitHub's "Cite this repository" button, which reads [`CITATION.cff`](CITATION.cff), or:
 
-<!-- TODO(release-day): once Zenodo has minted the DOI, add publisher = {Zenodo} and
-doi = {10.5281/zenodo.NNNNNNNN} to the BibTeX below. -->
 ```bibtex
 @software{radoff_ai_math_methods_2026,
-  author  = {Radoff, Jon},
-  title   = {AI Math Methods: checklists, prompt templates and scripts for AI-assisted mathematics
-             with machine-checked proofs},
-  year    = {2026},
-  month   = dec,
-  version = {1.0.0},
-  url     = {https://github.com/metavert-io/ai-math-methods}
+  author    = {Radoff, Jon},
+  title     = {AI Math Methods: checklists, prompt templates and scripts for AI-assisted mathematics
+               with machine-checked proofs},
+  year      = {2026},
+  month     = dec,
+  version   = {1.0.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25028343},
+  url       = {https://github.com/metavert-io/ai-math-methods}
 }
 ```
 
